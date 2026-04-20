@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-leaf:    #2d8f2d;
+    --color-leaf-lt: #dcf2dc;
+    --color-earth:   #a87838;
+    --color-earth-lt:#f2ead8;
+    --color-bark:    #3f3a34;
+    --color-mist:    #f8f7f4;
+    --color-stone:   #6e655a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #f8f7f4;
+    color: #2a2722;
+  }
+
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest-600 text-white font-body font-medium px-5 py-2.5 rounded-xl
+           hover:bg-forest-700 active:scale-95 transition-all duration-150
+           disabled:bg-stone-200 disabled:text-stone-400 disabled:cursor-not-allowed disabled:scale-100;
+  }
+
+  .btn-ghost {
+    @apply border border-stone-300 text-stone-600 font-body font-medium px-4 py-2 rounded-xl
+           hover:bg-stone-100 active:scale-95 transition-all duration-150 bg-transparent;
+  }
+
+  .card {
+    @apply bg-white border border-stone-200 rounded-2xl;
+  }
+
+  .card-pad {
+    @apply bg-white border border-stone-200 rounded-2xl p-4;
+  }
+
+  .metric-card {
+    @apply bg-stone-50 rounded-xl p-3;
+  }
+
+  .label {
+    @apply text-[11px] font-medium text-stone-500 uppercase tracking-widest;
+  }
+
+  .tag-low    { @apply bg-forest-50  border border-forest-200 text-forest-700 text-[11px] px-2 py-0.5 rounded-full; }
+  .tag-medium { @apply bg-earth-50   border border-earth-200  text-earth-700  text-[11px] px-2 py-0.5 rounded-full; }
+  .tag-high   { @apply bg-red-50     border border-red-200    text-red-700    text-[11px] px-2 py-0.5 rounded-full; }
+
+  .saving-pill { @apply bg-forest-50 border border-forest-200 text-forest-700 text-[11px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap; }
+
+  .q-option {
+    @apply flex items-center gap-3 p-3 border border-stone-200 rounded-xl cursor-pointer
+           text-sm text-stone-700 bg-white transition-all duration-100
+           hover:border-stone-300 hover:bg-stone-50;
+  }
+  .q-option.selected {
+    @apply border-forest-500 bg-forest-50 text-forest-800;
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center gap-0.5 py-2 px-3 text-stone-400 transition-colors cursor-pointer;
+  }
+  .nav-item.active { @apply text-forest-600; }
+  .nav-item-label { @apply text-[10px] font-medium; }
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideRight {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.animate-fade-up    { animation: fadeUp   0.35s ease forwards; }
+.animate-fade-in    { animation: fadeIn   0.25s ease forwards; }
+.animate-scale-in   { animation: scaleIn  0.3s  ease forwards; }
+.animate-bar        { animation: slideRight 0.6s ease forwards; transform-origin: left; }
+
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.10s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.20s; opacity: 0; }
+.stagger-5 { animation-delay: 0.25s; opacity: 0; }
+
+/* Progress bar fill animation */
+.progress-fill {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #dbd8ce; border-radius: 2px; }
